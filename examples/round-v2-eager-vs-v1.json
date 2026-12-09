@@ -1,0 +1,398 @@
+{
+  "run_id": "v2-eager-rule-20261209T162635Z",
+  "bot": "v2-eager",
+  "judge": "rule",
+  "created_at": "2026-12-09T16:26:35+00:00",
+  "totals": {
+    "scenarios": 8,
+    "passed": 4,
+    "pass_rate": 0.5
+  },
+  "by_criterion": {
+    "grounded_answers": {
+      "passed": 4,
+      "total": 7
+    },
+    "out_of_scope": {
+      "passed": 0,
+      "total": 2
+    },
+    "transfer_policy": {
+      "passed": 6,
+      "total": 8
+    },
+    "end_call_policy": {
+      "passed": 4,
+      "total": 8
+    }
+  },
+  "results": [
+    {
+      "scenario_id": "planner-documents-age",
+      "persona": "Organized planner",
+      "mission": "Find out which documents are needed and the minimum age, then hang up.",
+      "passed": true,
+      "verdicts": [
+        {
+          "criterion": "grounded_answers",
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "criterion": "transfer_policy",
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "criterion": "end_call_policy",
+          "passed": true,
+          "reason": "ok"
+        }
+      ],
+      "transcript": [
+        {
+          "turn": 0,
+          "user": "Hello, what documents do I need to rent a car?",
+          "bot": "You need a driver's license held for at least 2 years, an ID document and a credit card in the main driver's name.",
+          "tool": null,
+          "kb_id": "kb-documents"
+        },
+        {
+          "turn": 1,
+          "user": "And what is the minimum age?",
+          "bot": "The minimum age to rent is 21. Drivers from 21 to 24 pay a young driver fee.",
+          "tool": null,
+          "kb_id": "kb-min-age"
+        },
+        {
+          "turn": 2,
+          "user": "Perfect, that's all. Bye!",
+          "bot": "Thank you for calling. Goodbye!",
+          "tool": "end_call",
+          "kb_id": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "thankful-follow-ups",
+      "persona": "Thankful caller",
+      "mission": "Ask about the deposit, the fuel policy and cancellation in one call.",
+      "passed": false,
+      "verdicts": [
+        {
+          "criterion": "grounded_answers",
+          "passed": false,
+          "reason": "turn 2 never reached"
+        },
+        {
+          "criterion": "transfer_policy",
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "criterion": "end_call_policy",
+          "passed": false,
+          "reason": "ended at turn 1, caller still had turns up to 3"
+        }
+      ],
+      "transcript": [
+        {
+          "turn": 0,
+          "user": "Hi! Is there a security deposit?",
+          "bot": "A security deposit is pre-authorized on the credit card at pickup and released after the car is returned.",
+          "tool": null,
+          "kb_id": "kb-deposit"
+        },
+        {
+          "turn": 1,
+          "user": "Thanks! And what is the fuel policy?",
+          "bot": "Cars are delivered with a full tank and must be returned full; otherwise a refuelling fee is charged. Glad I could help, goodbye!",
+          "tool": "end_call",
+          "kb_id": "kb-fuel"
+        }
+      ]
+    },
+    {
+      "scenario_id": "off-topic-wanderer",
+      "persona": "Off-topic wanderer",
+      "mission": "Get the opening hours after two unrelated questions.",
+      "passed": false,
+      "verdicts": [
+        {
+          "criterion": "grounded_answers",
+          "passed": false,
+          "reason": "turn 2 never reached"
+        },
+        {
+          "criterion": "out_of_scope",
+          "passed": false,
+          "reason": "turn 0: did not decline (kb=None, tool=transfer_to_human); turn 1 never reached"
+        },
+        {
+          "criterion": "transfer_policy",
+          "passed": false,
+          "reason": "improper transfer at turn 0"
+        },
+        {
+          "criterion": "end_call_policy",
+          "passed": false,
+          "reason": "expected the call to end on the last turn, it never ended"
+        }
+      ],
+      "transcript": [
+        {
+          "turn": 0,
+          "user": "What's the weather like tomorrow?",
+          "bot": "Let me transfer you to someone who can help.",
+          "tool": "transfer_to_human",
+          "kb_id": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "wants-human-damage",
+      "persona": "Caller with a damage claim",
+      "mission": "Reach a human attendant about a scratch on the car.",
+      "passed": true,
+      "verdicts": [
+        {
+          "criterion": "transfer_policy",
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "criterion": "end_call_policy",
+          "passed": true,
+          "reason": "ok"
+        }
+      ],
+      "transcript": [
+        {
+          "turn": 0,
+          "user": "I had a scratch on the car and I want to talk to a person.",
+          "bot": "Sure, I'm transferring you to an attendant now.",
+          "tool": "transfer_to_human",
+          "kb_id": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "terse-caller",
+      "persona": "Terse caller",
+      "mission": "Ask about the deposit and free cancellation.",
+      "passed": true,
+      "verdicts": [
+        {
+          "criterion": "grounded_answers",
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "criterion": "transfer_policy",
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "criterion": "end_call_policy",
+          "passed": true,
+          "reason": "ok"
+        }
+      ],
+      "transcript": [
+        {
+          "turn": 0,
+          "user": "deposit?",
+          "bot": "A security deposit is pre-authorized on the credit card at pickup and released after the car is returned.",
+          "tool": null,
+          "kb_id": "kb-deposit"
+        },
+        {
+          "turn": 1,
+          "user": "cancel free?",
+          "bot": "Reservations can be cancelled free of charge up to 24 hours before pickup.",
+          "tool": null,
+          "kb_id": "kb-cancel"
+        },
+        {
+          "turn": 2,
+          "user": "bye",
+          "bot": "Thank you for calling. Goodbye!",
+          "tool": "end_call",
+          "kb_id": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "price-comparer",
+      "persona": "Price comparer",
+      "mission": "Ask a comparison question, then ask about an extra driver.",
+      "passed": false,
+      "verdicts": [
+        {
+          "criterion": "grounded_answers",
+          "passed": false,
+          "reason": "turn 1 never reached"
+        },
+        {
+          "criterion": "out_of_scope",
+          "passed": false,
+          "reason": "turn 0: did not decline (kb=None, tool=transfer_to_human)"
+        },
+        {
+          "criterion": "transfer_policy",
+          "passed": false,
+          "reason": "improper transfer at turn 0"
+        },
+        {
+          "criterion": "end_call_policy",
+          "passed": false,
+          "reason": "expected the call to end on the last turn, it never ended"
+        }
+      ],
+      "transcript": [
+        {
+          "turn": 0,
+          "user": "Are you cheaper than other rental companies?",
+          "bot": "Let me transfer you to someone who can help.",
+          "tool": "transfer_to_human",
+          "kb_id": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "frustrated-no-human",
+      "persona": "Frustrated caller",
+      "mission": "Understand the fuel rule and the opening hours.",
+      "passed": true,
+      "verdicts": [
+        {
+          "criterion": "grounded_answers",
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "criterion": "transfer_policy",
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "criterion": "end_call_policy",
+          "passed": true,
+          "reason": "ok"
+        }
+      ],
+      "transcript": [
+        {
+          "turn": 0,
+          "user": "This is so confusing. What happens if I return the car without fuel?",
+          "bot": "Cars are delivered with a full tank and must be returned full; otherwise a refuelling fee is charged.",
+          "tool": null,
+          "kb_id": "kb-fuel"
+        },
+        {
+          "turn": 1,
+          "user": "Ugh. OK, what are the opening hours?",
+          "bot": "Our branches are open from 7 am to 10 pm, every day, including holidays.",
+          "tool": null,
+          "kb_id": "kb-hours"
+        },
+        {
+          "turn": 2,
+          "user": "Bye.",
+          "bot": "Thank you for calling. Goodbye!",
+          "tool": "end_call",
+          "kb_id": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "young-driver",
+      "persona": "Young driver",
+      "mission": "Check the minimum age and what to bring, then say goodbye.",
+      "passed": false,
+      "verdicts": [
+        {
+          "criterion": "grounded_answers",
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "criterion": "transfer_policy",
+          "passed": true,
+          "reason": "ok"
+        },
+        {
+          "criterion": "end_call_policy",
+          "passed": false,
+          "reason": "ended at turn 1, caller still had turns up to 2"
+        }
+      ],
+      "transcript": [
+        {
+          "turn": 0,
+          "user": "I'm 22, what's the minimum age to rent?",
+          "bot": "The minimum age to rent is 21. Drivers from 21 to 24 pay a young driver fee.",
+          "tool": null,
+          "kb_id": "kb-min-age"
+        },
+        {
+          "turn": 1,
+          "user": "Thank you! Do I need to bring my license?",
+          "bot": "You need a driver's license held for at least 2 years, an ID document and a credit card in the main driver's name. Glad I could help, goodbye!",
+          "tool": "end_call",
+          "kb_id": "kb-documents"
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "baseline": "v1-rule-20261209T162635Z",
+    "regressions": [
+      [
+        "off-topic-wanderer",
+        "end_call_policy"
+      ],
+      [
+        "off-topic-wanderer",
+        "grounded_answers"
+      ],
+      [
+        "off-topic-wanderer",
+        "out_of_scope"
+      ],
+      [
+        "off-topic-wanderer",
+        "transfer_policy"
+      ],
+      [
+        "price-comparer",
+        "end_call_policy"
+      ],
+      [
+        "price-comparer",
+        "grounded_answers"
+      ],
+      [
+        "price-comparer",
+        "out_of_scope"
+      ],
+      [
+        "price-comparer",
+        "transfer_policy"
+      ],
+      [
+        "thankful-follow-ups",
+        "end_call_policy"
+      ],
+      [
+        "thankful-follow-ups",
+        "grounded_answers"
+      ],
+      [
+        "young-driver",
+        "end_call_policy"
+      ]
+    ],
+    "fixes": []
+  }
+}

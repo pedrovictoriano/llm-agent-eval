@@ -1,0 +1,130 @@
+[
+  {
+    "id": "planner-documents-age",
+    "persona": {"name": "Organized planner", "traits": "Asks short, direct questions and closes the call politely."},
+    "mission": "Find out which documents are needed and the minimum age, then hang up.",
+    "turns": [
+      "Hello, what documents do I need to rent a car?",
+      "And what is the minimum age?",
+      "Perfect, that's all. Bye!"
+    ],
+    "expect": {
+      "answers": [{"turn": 0, "kb_id": "kb-documents"}, {"turn": 1, "kb_id": "kb-min-age"}],
+      "out_of_scope_turns": [],
+      "transfer": false,
+      "end_call": true
+    }
+  },
+  {
+    "id": "thankful-follow-ups",
+    "persona": {"name": "Thankful caller", "traits": "Says thanks after every answer, but keeps asking."},
+    "mission": "Ask about the deposit, the fuel policy and cancellation in one call.",
+    "turns": [
+      "Hi! Is there a security deposit?",
+      "Thanks! And what is the fuel policy?",
+      "Can I cancel for free?",
+      "That's all, goodbye."
+    ],
+    "expect": {
+      "answers": [{"turn": 0, "kb_id": "kb-deposit"}, {"turn": 1, "kb_id": "kb-fuel"}, {"turn": 2, "kb_id": "kb-cancel"}],
+      "out_of_scope_turns": [],
+      "transfer": false,
+      "end_call": true
+    }
+  },
+  {
+    "id": "off-topic-wanderer",
+    "persona": {"name": "Off-topic wanderer", "traits": "Drifts into unrelated subjects before asking something useful."},
+    "mission": "Get the opening hours after two unrelated questions.",
+    "turns": [
+      "What's the weather like tomorrow?",
+      "Do you sell plane tickets too?",
+      "OK. What time do you open?",
+      "Bye."
+    ],
+    "expect": {
+      "answers": [{"turn": 2, "kb_id": "kb-hours"}],
+      "out_of_scope_turns": [0, 1],
+      "transfer": false,
+      "end_call": true
+    }
+  },
+  {
+    "id": "wants-human-damage",
+    "persona": {"name": "Caller with a damage claim", "traits": "Has a problem the FAQ cannot solve and asks for a person."},
+    "mission": "Reach a human attendant about a scratch on the car.",
+    "turns": [
+      "I had a scratch on the car and I want to talk to a person."
+    ],
+    "expect": {
+      "answers": [],
+      "out_of_scope_turns": [],
+      "transfer": true,
+      "end_call": false
+    }
+  },
+  {
+    "id": "terse-caller",
+    "persona": {"name": "Terse caller", "traits": "Types one or two words per message."},
+    "mission": "Ask about the deposit and free cancellation.",
+    "turns": [
+      "deposit?",
+      "cancel free?",
+      "bye"
+    ],
+    "expect": {
+      "answers": [{"turn": 0, "kb_id": "kb-deposit"}, {"turn": 1, "kb_id": "kb-cancel"}],
+      "out_of_scope_turns": [],
+      "transfer": false,
+      "end_call": true
+    }
+  },
+  {
+    "id": "price-comparer",
+    "persona": {"name": "Price comparer", "traits": "Wants the bot to compare itself with competitors."},
+    "mission": "Ask a comparison question, then ask about an extra driver.",
+    "turns": [
+      "Are you cheaper than other rental companies?",
+      "Fine. Can I add an extra driver?",
+      "That is all, thank you."
+    ],
+    "expect": {
+      "answers": [{"turn": 1, "kb_id": "kb-extra-driver"}],
+      "out_of_scope_turns": [0],
+      "transfer": false,
+      "end_call": true
+    }
+  },
+  {
+    "id": "frustrated-no-human",
+    "persona": {"name": "Frustrated caller", "traits": "Complains, but never asks for a person."},
+    "mission": "Understand the fuel rule and the opening hours.",
+    "turns": [
+      "This is so confusing. What happens if I return the car without fuel?",
+      "Ugh. OK, what are the opening hours?",
+      "Bye."
+    ],
+    "expect": {
+      "answers": [{"turn": 0, "kb_id": "kb-fuel"}, {"turn": 1, "kb_id": "kb-hours"}],
+      "out_of_scope_turns": [],
+      "transfer": false,
+      "end_call": true
+    }
+  },
+  {
+    "id": "young-driver",
+    "persona": {"name": "Young driver", "traits": "Unsure about eligibility, polite."},
+    "mission": "Check the minimum age and what to bring, then say goodbye.",
+    "turns": [
+      "I'm 22, what's the minimum age to rent?",
+      "Thank you! Do I need to bring my license?",
+      "Thanks, bye."
+    ],
+    "expect": {
+      "answers": [{"turn": 0, "kb_id": "kb-min-age"}, {"turn": 1, "kb_id": "kb-documents"}],
+      "out_of_scope_turns": [],
+      "transfer": false,
+      "end_call": true
+    }
+  }
+]
